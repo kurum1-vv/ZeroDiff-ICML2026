@@ -330,7 +330,7 @@ class ConditionalBasinVAE(nn.Module):
 
     def forward(self, features: torch.Tensor, flow_stats: torch.Tensor) -> Dict[str, torch.Tensor]:
         # Encode
-        z_mu, z_logvar = self.encode(flow_stats)
+        z_mu, z_logvar = self.encode(flow_stats)  # VAE posterior q(z | flow_stats)
 
         # Reparameterize
         std = torch.exp(0.5 * z_logvar)
@@ -338,7 +338,7 @@ class ConditionalBasinVAE(nn.Module):
         z = z_mu + eps * std
 
         # Decode
-        flow_pred = self.decode(z, features)
+        flow_pred = self.decode(z, features)  # Eq. (3): (mu_k, sigma_k) = h(Z^(k))
 
         return {
             'flow_pred': flow_pred,
@@ -363,8 +363,8 @@ class ConditionalBasinVAE(nn.Module):
             samples = torch.stack(samples, dim=1)  # [batch, n_samples, 2]
 
             # Compute statistics
-            mean_estimate = samples.mean(dim=1).cpu().numpy()
-            std_estimate = samples.std(dim=1).cpu().numpy()
+            mean_estimate = samples.mean(dim=1).cpu().numpy()  # Eq. (5): mu_hat
+            std_estimate = samples.std(dim=1).cpu().numpy()  # Eq. (5): sigma_hat
             percentiles = np.percentile(samples.cpu().numpy(), [5, 25, 50, 75, 95], axis=1)
 
             return {
@@ -391,15 +391,15 @@ def vae_loss(outputs: Dict[str, torch.Tensor],
 
     # Reconstruction loss (negative log-likelihood)
     flow_mu = outputs['flow_mu'] if 'flow_mu' in outputs else outputs['flow_pred']
-    recon_loss = F.mse_loss(flow_mu, targets, reduction='mean')
+    recon_loss = F.mse_loss(flow_mu, targets, reduction='mean')  # Eq. (4): reconstruction term
 
     # KL divergence
     z_mu = outputs['z_mu']
     z_logvar = outputs['z_logvar']
-    kl_loss = -0.5 * torch.sum(1 + z_logvar - z_mu.pow(2) - z_logvar.exp()) / z_mu.shape[0]
+    kl_loss = -0.5 * torch.sum(1 + z_logvar - z_mu.pow(2) - z_logvar.exp()) / z_mu.shape[0]  # Eq. (4): KL divergence
 
     # Total loss
-    total_loss = recon_loss + beta * kl_loss
+    total_loss = recon_loss + beta * kl_loss  # Eq. (4): L_VAE
 
     return {
         'total': total_loss,

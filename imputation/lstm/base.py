@@ -74,7 +74,7 @@ opt = optim.Adam(model.parameters(), lr=config['finetune_learning_rate'], weight
 #     model.load_state_dict(torch.load(f"../{outdir}/pretrained_weights.pth", map_location=torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')))
 
 train_torch(model,
-            loss_function=rmse_masked,
+            loss_function=rmse_masked,  # Eq. (6): dynamics loss (implemented as masked RMSE)
             optimizer=opt,
             x_train=data['x_trn'],
             y_train=data['y_obs_trn'],

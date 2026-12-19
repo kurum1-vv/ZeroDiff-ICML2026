@@ -205,6 +205,6 @@ class NsDiff(nn.Module):
             # Original unidirectional encoding
             enc_out = self.enc_embedding(x, x_mark)  # B, T, d_model
 
-        dec_out, sigma = self.diffussion_model(enc_out, y_t, y_0_hat, gx, t)
+        dec_out, sigma = self.diffussion_model(enc_out, y_t, y_0_hat, gx, t)  # Eq. (14): bidirectional denoiser
 
         return dec_out, sigma

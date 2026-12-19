@@ -210,7 +210,7 @@ class ConditionalGuidedModel(nn.Module):
         x_cond = self.x_condition_net(x, y_state, self.c_out * 2)  # (B, O, x_cond_dim)
 
         # === Concatenate all inputs ===
-        h = torch.cat((y_t, y_0_hat, g_x, x_cond), dim=-1)  # (B, O, c_out*3 + x_cond_dim)
+        h = torch.cat((y_t, y_0_hat, g_x, x_cond), dim=-1)  # (B, O, c_out*3 + x_cond_dim)  # Eq. (14): conditioned denoiser input
 
         # === Denoising MLP with Residual ===
         h1 = F.silu(self.lin1(h, t))

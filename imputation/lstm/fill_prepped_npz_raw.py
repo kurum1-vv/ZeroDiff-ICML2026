@@ -63,7 +63,7 @@ def fill_partition_raw(data_dict, partition, pred_file, y_mean, y_std, basin_nam
 
         # Denormalize LSTM predictions
         for idx in sample_indices:
-            y_obs[idx] = lstm_pred_normalized[idx] * (b_std + 1e-10) + b_mean
+            y_obs[idx] = lstm_pred_normalized[idx] * (b_std + 1e-10) + b_mean  # Eq. (7)/(8): Y_hat = mu_hat + sigma_hat * f(X)
 
         total_filled += len(sample_indices)
 

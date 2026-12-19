@@ -126,7 +126,7 @@ class BalanceLossWeighter:
         mean_diff = y_mean_vae - self.target_mean_center
         std_diff = y_std_vae - self.target_std_center
         distance_sq = mean_diff ** 2 + std_diff ** 2
-        similarity = torch.exp(-distance_sq / (2 * self.sigma ** 2))
+        similarity = torch.exp(-distance_sq / (2 * self.sigma ** 2))  # Eq. (12): moment-guided weight
         weights = self.min_weight + (self.max_weight - self.min_weight) * similarity
         return weights
 
@@ -393,7 +393,7 @@ class DiffCalRaw(ProbForecastExp, DiffCalRawParameters):
 
         y_0_hat_batch, _ = self.cond_pred_model(batch_x, batch_x_mark, dec_inp, batch_y_mark_input)
 
-        loss1_per_sample = (y_0_hat_batch - batch_y_target).square().mean(dim=(1, 2))
+        loss1_per_sample = (y_0_hat_batch - batch_y_target).square().mean(dim=(1, 2))  # prior reconstruction (auxiliary)
 
         y_T_mean = y_0_hat_batch
         e = torch.randn_like(batch_y_target).to(self.device)
@@ -404,13 +404,13 @@ class DiffCalRaw(ProbForecastExp, DiffCalRawParameters):
                                        self.model.alphas_cumprod_prev, self.model.alphas_cumprod_sum_prev,
                                        self.model.betas_tilde_m_1, self.model.betas_bar_m_1, gx, y_sigma, t)
 
-        y_t_batch = q_sample(batch_y_target, y_T_mean, self.model.alphas_bar_sqrt,
+        y_t_batch = q_sample(batch_y_target, y_T_mean, self.model.alphas_bar_sqrt,  # Eq. (9): informed-prior forward
                              self.model.one_minus_alphas_bar_sqrt, t, noise=noise)
 
         output, sigma_theta = self.model(batch_x, batch_x_mark, y_t_batch, y_0_hat_batch, gx, t)
         sigma_theta = sigma_theta + EPS
 
-        kl_loss_mse = ((e - output)).square().mean(dim=(1, 2))
+        kl_loss_mse = ((e - output)).square().mean(dim=(1, 2))  # Eq. (13): epsilon MSE
         kl_loss_sigma1 = (sigma_tilde / sigma_theta).mean(dim=(1, 2))
         kl_loss_sigma2 = torch.log(sigma_tilde / sigma_theta).mean(dim=(1, 2))
         kl_loss_per_sample = kl_loss_mse + kl_loss_sigma1 - kl_loss_sigma2
@@ -424,13 +424,13 @@ class DiffCalRaw(ProbForecastExp, DiffCalRawParameters):
             n_unmasked = loss_mask.sum()
 
             if n_unmasked > 0:
-                weighted_loss = total_loss_per_sample[loss_mask] * balance_weights[loss_mask]
+                weighted_loss = total_loss_per_sample[loss_mask] * balance_weights[loss_mask]  # Eq. (13): weighted loss
                 weight_sum = balance_weights[loss_mask].sum()
                 loss = weighted_loss.sum() / (weight_sum + 1e-8)
             else:
                 loss = total_loss_per_sample.mean() * 0.0
         else:
-            weighted_loss = total_loss_per_sample * balance_weights
+            weighted_loss = total_loss_per_sample * balance_weights  # Eq. (13): weighted loss
             weight_sum = balance_weights.sum()
             loss = weighted_loss.sum() / (weight_sum + 1e-8)
 

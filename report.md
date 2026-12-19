@@ -62,12 +62,21 @@ flowchart LR
 
 | 编号 | 公式/含义 | 代码文件 | 函数/位置 | 行号 |
 |---|---|---|---|---|
-| 待核对 | 条件 VAE 的矩估计 / 重构损失 | `imputation/lstm/apply_vae.py` | 待核对 | 待填 |
-| 待核对 | LSTM 先验预测与训练损失 | `imputation/lstm/base.py` | 待核对 | 待填 |
-| 待核对 | 扩散前向加噪过程 | `imputation/diffusion/src/models/NsDiff.py` | 待核对 | 待填 |
-| 待核对 | 扩散反向去噪 / 校准 | `imputation/diffusion/src/models/NsDiff.py` | 待核对 | 待填 |
-| 待核对 | moment-guided loss weighting | `imputation/diffusion/src/experiments/diffcal_gx_enc.py` | 待核对 | 待填 |
-| 待核对 | CRPS / PICP / QICE 等概率指标 | `imputation/diffusion/src/metrics/` | 待核对 | 待填 |
+| (1) | 标准扩散前向（无先验） | `imputation/diffusion/src/layer/nsdiff_utils.py` | `q_sample` | 106 |
+| (2) | informed-prior 前向（带先验 Ŷ） | `imputation/diffusion/src/layer/nsdiff_utils.py` | `q_sample` | 106 |
+| (3) | 矩估计 (μ_k, σ_k) = h(Z^(k)) | `imputation/spatial_extrapolation/vae_ablation_7_res.py` | `ConditionalBasinVAE.decode` | 341（定义 315-329） |
+| (4) | VAE 损失 L_VAE = 重构项 + λ·KL | `imputation/spatial_extrapolation/vae_ablation_7_res.py` | `vae_loss` | 394、399、402 |
+| (5) | 未观测 basin 的矩预测 | `imputation/spatial_extrapolation/vae_ablation_7_res.py` | `predict_new_basin` | 366-367 |
+| (6) | 动力学学习（代码用 masked RMSE 实现） | `imputation/lstm/base.py`；`imputation/lstm/torch_utils.py` | `train_torch` / `train_loop` | 77；30 |
+| (7)(8) | 先验构造 Ŷ = μ̂ + σ̂·f_ω(X) | `imputation/lstm/fill_prepped_npz_raw.py` | `fill_partition_raw` | 66 |
+| (9) | informed-prior 前向（校准起点） | `imputation/diffusion/src/layer/nsdiff_utils.py` | `q_sample` | 106 |
+| (10) | 反向 posterior mean μ_{t-1} | `imputation/diffusion/src/layer/nsdiff_utils.py` | `p_sample` | 154 |
+| (11) | Y_0 重参数化 | `imputation/diffusion/src/layer/nsdiff_utils.py` | `p_sample` | 150 |
+| (12) | moment-guided 权重 w_k | `imputation/diffusion/src/experiments/diffcal_gx_enc.py` | `BalanceLossWeighter.compute_weights` | 129 |
+| (13) | 加权去噪损失 | `imputation/diffusion/src/experiments/diffcal_gx_enc.py` | `_process_train_batch` | 413、427 |
+| (14) | 双向去噪器 ε_θ | `imputation/diffusion/src/models/NsDiff.py`；`imputation/diffusion/src/layer/denoise.py` | `NsDiff.forward`；`ConditionalGuidedModel.forward` | 208；213 |
+
+> 说明：Stage 2 的代码损失在 Eq. (13) 的 ε-MSE 加权主体之外，还包含方差项（KL）和先验重构项，见 `diffcal_gx_enc.py` 第 396、413-435 行。
 
 ## 3. 安装、数据、依赖与运行命令
 
@@ -156,7 +165,17 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 
 ## 5. 论文公式对应的代码注释
 
-待补：在公式实现处添加 `# Eq. (x): ...` 形式的注释，并在本节列出对应 commit。
+已在公式实现处添加行内注释，具体映射见第 2 节。涉及文件：
+
+- `imputation/spatial_extrapolation/vae_ablation_7_res.py`：Eq. (3)(4)(5)
+- `imputation/lstm/fill_prepped_npz_raw.py`：Eq. (7)(8)
+- `imputation/lstm/base.py`：Eq. (6)
+- `imputation/diffusion/src/layer/nsdiff_utils.py`：Eq. (1)(2)(9)(10)(11)
+- `imputation/diffusion/src/models/NsDiff.py`：Eq. (14)
+- `imputation/diffusion/src/layer/denoise.py`：Eq. (14)
+- `imputation/diffusion/src/experiments/diffcal_gx_enc.py`：Eq. (9)(12)(13)
+
+提交记录：见仓库 commit `docs: annotate paper equations in code`。
 
 ## 6. 相关工作检索 Agent 与查新报告
 

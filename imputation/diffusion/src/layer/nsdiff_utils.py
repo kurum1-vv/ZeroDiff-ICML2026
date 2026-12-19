@@ -103,7 +103,7 @@ def q_sample(y, y_0_hat, alphas_bar_sqrt, one_minus_alphas_bar_sqrt, t, noise=No
     sqrt_alpha_bar_t = extract(alphas_bar_sqrt, t, y)
     sqrt_one_minus_alpha_bar_t = extract(one_minus_alphas_bar_sqrt, t, y)
     # q(y_t | y_0, x)
-    y_t = sqrt_alpha_bar_t * y + (1 - sqrt_alpha_bar_t) * y_0_hat + noise
+    y_t = sqrt_alpha_bar_t * y + (1 - sqrt_alpha_bar_t) * y_0_hat + noise  # Eq. (1)/(2)/(9): informed-prior forward process
     return y_t
 
 
@@ -147,11 +147,11 @@ def p_sample(model, x, x_mark, y, y_0_hat, gx, y_T_mean, t, alphas, one_minus_al
     
     # y_t_m_1 posterior mean component coefficients, when inference, use gx to replace \Sigma_{Y_0}
     # y_0 reparameterization
-    y_0_reparam = 1 / sqrt_alpha_bar_t * (
+    y_0_reparam = 1 / sqrt_alpha_bar_t * (  # Eq. (11): denoised Y_0 estimate
             y - (1 - sqrt_alpha_bar_t) * y_T_mean - eps_theta*torch.sqrt(noise))
     # posterior mean
     gamma_0, gamma_1, gamma_2 = calc_gammas(alphas, alphas_cumprod, alphas_cumprod_sum, alpha_bar_prev, alphas_cumprod_sum_prev, betas_tiled_m_1_all, betas_bar_m_1_all, gx, sigma_y0_hat, t)
-    y_t_m_1_hat = gamma_0 * y_0_reparam + gamma_1 * y + gamma_2 * y_T_mean
+    y_t_m_1_hat = gamma_0 * y_0_reparam + gamma_1 * y + gamma_2 * y_T_mean  # Eq. (10): posterior mean
     # posterior variance
     y_t_m_1 = y_t_m_1_hat.to(device) + torch.sqrt(sigma_theta) *z.to(device)
     return y_t_m_1
@@ -195,11 +195,11 @@ def p_sample_pe(model, x, x_mark, y, y_0_hat, gx, y_T_mean, t, alphas, one_minus
     
     # y_t_m_1 posterior mean component coefficients, when inference, use gx to replace \Sigma_{Y_0}
     # y_0 reparameterization
-    y_0_reparam = 1 / sqrt_alpha_bar_t * (
+    y_0_reparam = 1 / sqrt_alpha_bar_t * (  # Eq. (11): denoised Y_0 estimate
             y - (1 - sqrt_alpha_bar_t) * y_T_mean - eps_theta*torch.sqrt(noise))
     # posterior mean
     gamma_0, gamma_1, gamma_2 = calc_gammas(alphas, alphas_cumprod, alphas_cumprod_sum, alpha_bar_prev, alphas_cumprod_sum_prev, betas_tiled_m_1_all, betas_bar_m_1_all, gx, gx, t)
-    y_t_m_1_hat = gamma_0 * y_0_reparam + gamma_1 * y + gamma_2 * y_T_mean
+    y_t_m_1_hat = gamma_0 * y_0_reparam + gamma_1 * y + gamma_2 * y_T_mean  # Eq. (10): posterior mean
     # posterior variance
     y_t_m_1 = y_t_m_1_hat.to(device) + torch.sqrt(sigma_theta) *z.to(device)
     return y_t_m_1
@@ -232,7 +232,7 @@ def p_sample_t_1to0(model, x, x_mark, y, y_0_hat, gx, y_T_mean, one_minus_alphas
     
     
     # y_0 reparameterization
-    y_0_reparam = 1 / sqrt_alpha_bar_t * (
+    y_0_reparam = 1 / sqrt_alpha_bar_t * (  # Eq. (11): denoised Y_0 estimate
             y - (1 - sqrt_alpha_bar_t) * y_T_mean - eps_theta * torch.sqrt(noise))
     y_t_m_1 = y_0_reparam.to(device)
     return y_t_m_1
@@ -262,7 +262,7 @@ def p_sample_t_1to0_pe(model, x, x_mark, y, y_0_hat, gx, y_T_mean, one_minus_alp
     
     
     # y_0 reparameterization
-    y_0_reparam = 1 / sqrt_alpha_bar_t * (
+    y_0_reparam = 1 / sqrt_alpha_bar_t * (  # Eq. (11): denoised Y_0 estimate
             y - (1 - sqrt_alpha_bar_t) * y_T_mean - eps_theta * torch.sqrt(noise))
     y_t_m_1 = y_0_reparam.to(device)
     return y_t_m_1
