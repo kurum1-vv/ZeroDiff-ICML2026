@@ -68,7 +68,8 @@ flowchart LR
 | (4) | VAE 损失 L_VAE = 重构项 + λ·KL | `imputation/spatial_extrapolation/vae_ablation_7_res.py` | `vae_loss` | 394、399、402 |
 | (5) | 未观测 basin 的矩预测 | `imputation/spatial_extrapolation/vae_ablation_7_res.py` | `predict_new_basin` | 366-367 |
 | (6) | 动力学学习（代码用 masked RMSE 实现） | `imputation/lstm/base.py`；`imputation/lstm/torch_utils.py` | `train_torch` / `train_loop` | 77；30 |
-| (7)(8) | 先验构造 Ŷ = μ̂ + σ̂·f_ω(X) | `imputation/lstm/fill_prepped_npz_raw.py` | `fill_partition_raw` | 66 |
+| (7) | 观测 basin 的先验构造 Ŷ = μ̂ + σ̂·f_ω(X) | `imputation/lstm/fill_prepped_npz_raw.py` | `fill_partition_raw` | 66 |
+| (8) | 未观测 basin 的先验构造（使用 VAE 预测的 μ̂、σ̂） | `imputation/lstm/fill_prepped_npz_raw.py` | `fill_partition_raw` | 66 |
 | (9) | informed-prior 前向（校准起点） | `imputation/diffusion/src/layer/nsdiff_utils.py` | `q_sample` | 106 |
 | (10) | 反向 posterior mean μ_{t-1} | `imputation/diffusion/src/layer/nsdiff_utils.py` | `p_sample` | 154 |
 | (11) | Y_0 重参数化 | `imputation/diffusion/src/layer/nsdiff_utils.py` | `p_sample` | 150 |
