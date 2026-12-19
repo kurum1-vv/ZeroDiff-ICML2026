@@ -180,13 +180,65 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 
 ## 6. 相关工作检索 Agent 与查新报告
 
-待补：
+### 6.1 Agent 设计
 
-- Agent 代码位置；
-- 检索式与数据源；
-- 相关工作表；
-- 候选创新点；
-- 查新结论与证据。
+- 代码：`agent/zero_agent.py`；使用说明：`agent/README.md`
+- 流程：
+  1. LLM 根据主题规划 5 条互补的 arXiv 检索式；
+  2. 固定加入 3 条 ZeroDiff 专项检索式（项目名、informed prior、streamflow）；
+  3. arXiv API 检索并去重（本次 48 篇）；
+  4. LLM 对论文分组、总结领域、提炼研究空白；
+  5. LLM 提出 3 个针对 ZeroDiff 的候选创新点；
+  6. 每个候选点生成 2 条查新检索式，再次检索 arXiv；
+  7. LLM 根据检索证据判断新颖性，输出 Markdown 报告和 JSON 证据。
+- 模型：DeepSeek V4.1 Flash，学校 OpenAI 兼容接口（key 仅通过环境变量传入，未提交）。
+- 完整输出：[docs/novelty_report.md](docs/novelty_report.md)
+
+### 6.2 检索结果
+
+本次共执行 8 条检索式，得到 48 篇去重论文，分为 6 个方向：
+
+| 方向 | 代表工作 |
+|---|---|
+| 零样本跨域重建与插补 | ZeroDiff、Cross-Domain Conditional Diffusion Models for Time Series Imputation |
+| 带先验的扩散/流生成 | Series-to-Series Diffusion Bridge、Conditionally Whitened Generative Models |
+| 时序基础模型与自监督迁移 | PatchFormer、VisionTS、SimMTM、TimeMAE |
+| 水文无测站与物理约束 | HydroGEM、Evaluating Transformer and LSTM Frameworks for Prediction in Ungauged Basins |
+| 通用时序插补 | Continuous-time Autoencoders、Laplacian Convolutional Representation |
+| 物理嵌入与域适应 | Toward Physics-guided Time Series Embedding、Time Series Domain Adaptation via Latent Invariant Causal Mechanism |
+
+### 6.3 候选创新点与查新结论
+
+| # | 候选创新点 | 初步结论 | 置信度 | 最接近工作 |
+|---|---|---|---:|---|
+| 1 | 条件 VAE 输出目标矩的后验分布，扩散采样时做条件白化与多假设聚合，并用 CRPS/NLL 校准 | partially | 0.35 | Conditionally Whitened Generative Models |
+| 2 | 外生变量编码器前加入可靠性门控与跨域不变性惩罚，抑制负迁移 | partially | 0.30 | Cross-Domain Conditional Diffusion Models |
+| 3 | 扩散校准阶段加入 LSTM 先验一致性引导 + 多尺度 Sobolev/频率域损失 | partially | 0.60 | Reconstruction-Based Sobolev Supervision for Time Series Forecasting |
+
+### 6.4 选定创新点与专利化论证
+
+综合考虑查新置信度、实现成本和与 ZeroDiff 的衔接，选择**候选 3**作为后续改进方向：
+
+> 在 ZeroDiff 的扩散校准阶段加入 LSTM 先验一致性引导（energy guidance），并联合多尺度 Sobolev/频率域损失，约束重建轨迹的一阶/二阶差分与低频结构。
+
+**新颖性（arXiv 检索范围内）：**
+
+- `all:"Sobolev" AND all:"time series reconstruction"`：0 篇；
+- `all:"Sobolev" AND all:"diffusion" AND all:"time series"`：仅 2 篇无限维扩散/流匹配，不是时序重建；
+- `all:"informed prior" AND all:diffusion`：命中 ZeroDiff、Series-to-Series Diffusion Bridge 等，但未出现“LSTM 先验一致性 + Sobolev/频率约束 + 零样本跨域重建”的组合；
+- `all:"energy guidance" AND all:diffusion`：集中在图像/RL，不是时序重建。
+
+**创造性：** 不是简单把 Sobolev 损失加到现有模型，而是把它从“预测任务”迁移到“零样本跨域重建的扩散校准阶段”，并与 LSTM 动态先验的 energy guidance 联合；需要重新设计引导项、损失权重和采样流程。
+
+**实用性：** 面向无测站水文重建，可在 CAMELS 200-basin demo 上做消融（有无 Sobolev、有无先验引导、不同频率尺度），直接复用本次单折实验环境。
+
+**仍需补做：** Google Patents / CNIPA 专利检索，以及人工复核最接近的 2–3 篇论文；LLM 判断不能替代专利审查。
+
+### 6.5 局限
+
+- 只检索 arXiv，未覆盖 Google Scholar、DBLP、Web of Science 和专利库；
+- LLM 对摘要的判断可能漏掉论文细节；
+- 检索式由 LLM 生成，可能遗漏同义词。
 
 ## 7. 参考文献
 

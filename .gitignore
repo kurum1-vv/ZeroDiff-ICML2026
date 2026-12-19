@@ -1,0 +1,17 @@
+# secrets
+.env
+agent/.env
+
+# agent outputs
+agent/output/
+
+# python
+__pycache__/
+*.pyc
+
+# experiment outputs (large files)
+imputation/diffusion/output/
+imputation/lstm/output/
+*.npy
+*.pt
+*.pth
