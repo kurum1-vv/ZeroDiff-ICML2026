@@ -1,3 +1,5 @@
+> 课程作业报告：[report.md](report.md)
+
 # ZeroDiff: Zero-Shot Time Series Reconstruction via Informed-Prior Diffusion
 
 **[ICML 2026]** &nbsp;|&nbsp; [PMLR](https://proceedings.mlr.press/v306/fan26d.html) &nbsp;|&nbsp; [arXiv:2609.37078](https://arxiv.org/abs/2609.37078)
