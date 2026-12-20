@@ -246,3 +246,8 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 2. arXiv:2609.37078. https://arxiv.org/abs/2609.37078
 3. PMLR 306. https://proceedings.mlr.press/v306/fan26d.html
 4. 中国计算机学会推荐国际学术会议和期刊目录（2026）. https://ccf.atom.im/
+
+## 8. 论文汇报 PPT
+
+- [ZeroDiff 课程汇报 PPT](docs/ZeroDiff_course_presentation.pptx)
+- 生成脚本：[scripts/build_ppt.py](scripts/build_ppt.py)
