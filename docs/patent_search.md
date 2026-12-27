@@ -230,6 +230,22 @@ w_k=\exp\left(-\frac{\|(\hat{\mu}_k,\hat{\sigma}_k)-(\hat{\mu}^*,\hat{\sigma}^*)
   4. 三者组合；
 - 预期效果：NSE 提升、极值误差下降、高频幻觉减少。
 
+## 8.5 初步公开网络检索记录（2026-12-28）
+
+> 说明：以下为公开网络 / Google Patents 索引的初步检索，不是 CNIPA、WIPO、Espacenet 的专业检索；仅用于判断是否值得继续投入，不能据此得出新颖性结论。
+
+| 编号 | 平台 | 检索式 | 查看结果 | 最相关文献 | 与候选 3 的关系 | 结论 |
+|---|---|---|---|---|---|---|
+| P01 | Google Patents（网页索引） | time series reconstruction diffusion prior LSTM | 8 | US20240395028A1（Latent diffusion model autoencoders） | 图像/生成，非时序重建 | 不构成对比文件 |
+| P02 | Google Patents（网页索引） | 无测站 径流 重建 扩散 模型 | 8 | CN119647108A（河道径流遥感测量） | 水动力模型，非零样本扩散重建 | 不构成对比文件 |
+| P03 | Google Patents（网页索引） | Sobolev time series reconstruction | 7 | CA3111498A1（Digital character blending） | 图像/纹理，非时序 | 不构成对比文件 |
+
+初步结论：
+
+- 公开网络索引中**未发现同时公开 F1–F6 的专利**；
+- 未发现“LSTM 先验一致性引导 + Sobolev/频率约束 + 零样本跨域时序扩散重建”的相同组合；
+- 但检索深度不足，**不能据此判断新颖性**；必须在 CNIPA、WIPO、Espacenet 做专业检索，并对最接近专利做引证追踪和权利要求比对。
+
 ## 9. 三性初步评估（待填）
 
 - 新颖性：是否有一篇专利同时公开 F1–F6？最接近的 D1/D2 是什么？还差哪些特征？
