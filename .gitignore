@@ -15,3 +15,8 @@ imputation/lstm/output/
 *.npy
 *.pt
 *.pth
+
+# local-only PPT assets (submitted separately, not via GitHub)
+docs/ZeroDiff_course_presentation.pptx
+docs/figures/framework7.png
+scripts/build_ppt.py

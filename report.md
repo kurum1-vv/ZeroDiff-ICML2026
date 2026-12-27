@@ -252,5 +252,4 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 
 ## 8. 论文汇报 PPT
 
-- [ZeroDiff 课程汇报 PPT](docs/ZeroDiff_course_presentation.pptx)
-- 生成脚本：[scripts/build_ppt.py](scripts/build_ppt.py)
+PPT 按课程要求单独提交，未放在公开仓库中；本地文件为 `docs/ZeroDiff_course_presentation.pptx`。
