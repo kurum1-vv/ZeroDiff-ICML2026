@@ -239,6 +239,9 @@ w_k=\exp\left(-\frac{\|(\hat{\mu}_k,\hat{\sigma}_k)-(\hat{\mu}^*,\hat{\sigma}^*)
 | P01 | Google Patents（网页索引） | time series reconstruction diffusion prior LSTM | 8 | US20240395028A1（Latent diffusion model autoencoders） | 图像/生成，非时序重建 | 不构成对比文件 |
 | P02 | Google Patents（网页索引） | 无测站 径流 重建 扩散 模型 | 8 | CN119647108A（河道径流遥感测量） | 水动力模型，非零样本扩散重建 | 不构成对比文件 |
 | P03 | Google Patents（网页索引） | Sobolev time series reconstruction | 7 | CA3111498A1（Digital character blending） | 图像/纹理，非时序 | 不构成对比文件 |
+| P04 | Google Patents（网页索引） | "zero-shot" "time series" reconstruction | 8 | US20240395028A1（Latent diffusion model autoencoders） | 扩散用于生成/恢复，非跨域零样本重建 | 不构成对比文件 |
+| P05 | Google Patents（网页索引） | 无资料流域 径流 重建 深度学习 | 8 | CN114662310B（无资料小流域参数区域化） | 参数区域化，非时序扩散重建 | 不构成对比文件 |
+| P06 | Google Patents（网页索引） | "informed prior" diffusion time series | 8 | US20250292092A1（Generative optimization models） | 优化先验用于生成，非时序重建 | 不构成对比文件 |
 
 初步结论：
 
