@@ -14,25 +14,25 @@
 
 ## 待完成
 
-- [ ] **PPT**：`docs/ZeroDiff_course_presentation.pptx` 已有 12 页初稿，但**姓名/学号未填**，**尚未推送到 GitHub**
+- [ ] **PPT**：`docs/ZeroDiff_course_presentation.pptx` 已有 12 页初稿，**姓名/学号未填**；初稿已推送到 GitHub（origin/main 可访问）
   - 课程第 9 项明确要求“论文汇报 ppt”
   - 第 10 项课内答辩也要用
-  - 结论：**属于必要项**，不是可选
+  - 结论：**属于必要项**，不是可选；需要补姓名/学号后再推送一版
 - [ ] **课内答辩**：5 分钟讲稿 + 常见问答，尚未准备
 - [ ] **MindSpore 实习加分（+5）**：未申请（可选，但建议尽早）
 - [ ] **最终提交**：未提交，截止 1 月 20 日 24:00
 
 ## Git 状态
 
-本地 `main` 领先 `origin/main` **3 个提交**，均未推送：
+经 `git fetch` 检查，`origin/main` 已包含：
 
-1. `d85ef32` feat(ppt): add course presentation draft
-2. `27eb842` docs: add patent search template and claim draft
-3. `c8389d2` docs: add preliminary patent search records
+- `docs/ZeroDiff_course_presentation.pptx`（PPT 初稿）
+- `docs/patent_search.md`（专利检索模板与初检记录）
 
-推送时会一起上传；如果只想先推 PPT，需要额外的 cherry-pick/rebase，通常没必要。
+本地 `main` 目前仅领先 1 个提交（本状态文件的更新）；推送后即同步。
 
 ## 备注
 
-- `report.md` 第 8 节已经链接到 PPT；PPT 未推送时，GitHub 上这个链接会失效。
+- `report.md` 第 8 节链接到 PPT，初稿已在 GitHub 上，链接当前有效。
 - PPT 中包含候选 3 的专利化论证；`report.md` 已经公开描述该思路。如果担心专利公开风险，先做专利检索/交底评估，但不要因此漏交课程第 9 项。
+- 下一步：补姓名/学号 → 重新生成或直接编辑 PPT → 推送更新。
