@@ -234,6 +234,8 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 
 **仍需补做：** Google Patents / CNIPA 专利检索，以及人工复核最接近的 2–3 篇论文；LLM 判断不能替代专利审查。
 
+- 检索关键词、检索式、记录模板与权利要求草案：[docs/patent_search.md](docs/patent_search.md)
+
 ### 6.5 局限
 
 - 只检索 arXiv，未覆盖 Google Scholar、DBLP、Web of Science 和专利库；
