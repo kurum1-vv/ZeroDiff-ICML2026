@@ -236,6 +236,7 @@ CUDA_VISIBLE_DEVICES=0 bash diffusion/scripts/CAMELS/run_gx_enc_stage2.sh \
 
 - 检索关键词、检索式、记录模板与权利要求草案：[docs/patent_search.md](docs/patent_search.md)
 - 初步公开网络检索（2026-12-28）未发现同时公开 F1–F6 的专利；CNIPA/WIPO/Espacenet 专业检索仍需补做。
+- CNIPA 专业检索（2026-12-30）命中 50 条，最接近 D1 为 **CN123271282A**（武汉大学，物理先验引导扩散重建地表反射率）。D1 公开了“先验引导 + 扩散 + 时序重建”的上位概念，但独立权利要求 1 未公开条件 VAE 矩估计、LSTM 动态先验、Sobolev/频率约束和无测站水文（仍需核对说明书实施例）；候选 3 需在权利要求中强调这些差异。
 
 ### 6.5 局限
 
